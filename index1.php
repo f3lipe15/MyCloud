@@ -1,0 +1,108 @@
+<?php
+require_once __DIR__ . '/auth.php';
+
+// Sprawdzenie dostępu do funkcji exec()
+$disabled = array_map(
+    'trim',
+    explode(',', ini_get('disable_functions'))
+);
+
+if (!function_exists('exec') || in_array('exec', $disabled, true)) {
+    $output = 'Funkcja exec() jest zablokowana na hostingu.';
+    $available = false;
+} else {
+    $lines = [];
+    $status = 0;
+
+    exec('netstat -an 2>&1', $lines, $status);
+
+    $output = implode("\n", $lines);
+    $available = ($status === 0 && trim($output) !== '');
+
+    if (!$available) {
+        $output = 'Polecenie netstat jest niedostępne lub zablokowane.'
+                . "\n\n" . $output;
+    }
+}
+
+function safe($value): string
+{
+    return htmlspecialchars(
+        (string)$value,
+        ENT_QUOTES,
+        'UTF-8'
+    );
+}
+
+$pageTitle = 'Netstat';
+require_once __DIR__ . '/header.php';
+?>
+<main class="container py-5">
+
+    <div class="mb-4 text-white">
+
+        <h1 class="fw-bold">
+            Testowanie polecenia Netstat
+        </h1>
+
+        <p class="page-subtitle">
+            Informacje o połączeniach sieciowych
+            i portach serwera hostingowego.
+        </p>
+
+    </div>
+
+    <!-- Karta Bootstrap -->
+    <div class="card border-0 shadow rounded-4 overflow-hidden">
+
+        <div class="card-header text-white p-3">
+
+            <h2 class="h5 mb-0">
+                Wynik polecenia netstat -an
+            </h2>
+
+        </div>
+
+        <div class="card-body p-4">
+
+            <?php if ($available): ?>
+
+                <div class="alert alert-success">
+                    Polecenie netstat zostało wykonane pomyślnie.
+                </div>
+
+                <pre class="bg-light border rounded-3 p-3 overflow-auto mb-0"><?= safe($output) ?></pre>
+
+            <?php else: ?>
+
+                <div class="alert alert-warning" role="alert">
+
+                    <strong>Ograniczenie hostingu</strong>
+
+                    <p class="mb-0 mt-2">
+                        Nie udało się uruchomić polecenia
+                        netstat na serwerze hostingowym.
+                    </p>
+
+                </div>
+
+                <pre class="bg-light border rounded-3 p-3 overflow-auto mb-3"><?= safe($output) ?></pre>
+
+            <?php endif; ?>
+
+        </div>
+
+    </div>
+
+    <!-- Przycisk powrotu -->
+    <div class="mt-4">
+
+        <a href="index.php"
+           class="btn btn-outline-light">
+            Powrót do strony głównej
+        </a>
+
+    </div>
+
+</main>
+<?php require __DIR__ . '/footer.php'; ?>

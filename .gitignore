@@ -1,0 +1,42 @@
+# Ustawienia edytorów
+.idea/
+.vscode/
+
+# Dane dostępowe
+database.php
+database.php.*
+.env
+.env.*
+config.local.php
+.htpasswd
+
+# Pliki systemowe
+.ftpquota
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Prywatne dane użytkowników i sesje
+**/avatars/*
+!/avatars/default.svg
+uploads/
+storage/
+mycloud_storage/
+sessions/
+sess_*
+
+# Logi i kopie zapasowe
+*.log
+error_log
+*.sql
+*.sql.*
+*.bak
+*.swp
+*~
+
+# Pliki testowe
+test_connection.php
+
+# Dokumentacja
+docs/
+screenshots/
