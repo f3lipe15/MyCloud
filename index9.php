@@ -1,3 +1,4 @@
+
 <?php
 require_once __DIR__ . '/auth.php';
 
@@ -65,19 +66,46 @@ if (preg_match(
     $mapsUrl = 'https://www.google.com/maps?q=' .
                rawurlencode($location);
 }
-
-$pageTitle = 'Geolokalizacja';
-require_once __DIR__ . '/header.php';
 ?>
+
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Geolokalizacja - Laboratorium 3</title>
+
+    <!-- Bootstrap 5 -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Wspólny arkusz stylów -->
+    <link rel="stylesheet" href="twoj_css.css?v=2">
+
+</head>
+
+<body class="pt-5"
+      style="background-color: #2d1946; min-height: 100vh;">
+
+<!-- Wspólny navbar Bootstrap -->
+<?php require_once __DIR__ . '/header.php'; ?>
+
+
+<!-- Główna zawartość -->
 <main class="container py-5">
 
+    <!-- Nagłówek -->
     <div class="mb-4 text-white">
 
         <h1 class="fw-bold">
             Geolokalizacja użytkownika
         </h1>
 
-        <p class="page-subtitle">
+        <p class="text-white-50">
             Przybliżona lokalizacja użytkownika
             na podstawie adresu IP.
         </p>
@@ -88,11 +116,12 @@ require_once __DIR__ . '/header.php';
     <!-- Karta Bootstrap -->
     <div class="card border-0 shadow rounded-4 overflow-hidden">
 
-        <div class="card-header text-white p-3">
+        <div class="card-header text-white p-3"
+             style="background-color: #241735;">
 
-            <h2 class="h5 mb-0">
+            <h5 class="mb-0">
                 Informacje geolokalizacyjne
-            </h2>
+            </h5>
 
         </div>
 
@@ -149,7 +178,8 @@ require_once __DIR__ . '/header.php';
                         <a href="<?= safe($mapsUrl) ?>"
                            target="_blank"
                            rel="noopener noreferrer"
-                           class="btn btn-primary">
+                           class="btn text-white"
+                           style="background-color: #6546a3;">
 
                             Pokaż lokalizację w Google Maps
 
@@ -192,4 +222,10 @@ require_once __DIR__ . '/header.php';
     </div>
 
 </main>
-<?php require __DIR__ . '/footer.php'; ?>
+
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

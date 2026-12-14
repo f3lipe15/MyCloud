@@ -1,21 +1,36 @@
-<?php
-require_once __DIR__ . '/auth.php';
 
-$pageTitle = 'Panel użytkownika';
-require_once __DIR__ . '/header.php';
+<?php
+session_start();
+
+// Sprawdzenie, czy użytkownik jest zalogowany
+if (empty($_SESSION['loggedin'])) {
+    header('Location: index3.php');
+    exit();
+}
+
+$username = $_SESSION['username'] ?? '';
 ?>
-<main class="container py-5">
-    <h1 class="fw-bold mb-4"><?= $pageTitle ?></h1>
-    <div class="card rounded-4 border-0">
-        <div class="card-body d-flex align-items-center gap-3 p-4">
-            <img class="rounded-circle object-fit-cover" width="64" height="64"
-                 src="<?= htmlspecialchars($avatar, ENT_QUOTES, 'UTF-8') ?>" alt="Awatar użytkownika">
-            <div>
-                <p class="text-secondary mb-1">Zalogowano jako</p>
-                <strong class="fs-4 text-break"><?= htmlspecialchars($username, ENT_QUOTES, 'UTF-8') ?></strong>
-            </div>
-        </div>
-    </div>
-    <a class="btn btn-outline-light mt-4" href="index.php">Powrót do strony głównej</a>
-</main>
-<?php require __DIR__ . '/footer.php'; ?>
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel uzytkownika</title>
+</head>
+<body>
+
+<h2>Witaj w panelu uzytkownika!</h2>
+
+<p>
+    Jestes zalogowany jako:
+    <strong>
+        <?php echo htmlspecialchars($username, ENT_QUOTES, 'UTF-8'); ?>
+    </strong>
+</p>
+
+<p>Ta strona jest dostepna tylko dla zalogowanych uzytkowników.</p>
+
+<a href="logout.php">Wyloguj się</a>
+
+</body>
+</html>

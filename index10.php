@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/database.php';
-$link = requireDbConnection();
+$link ??= requireDbConnection();
 
 // Bezpieczne wyświetlanie wartości
 function safe($value): string

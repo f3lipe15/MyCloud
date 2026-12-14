@@ -8,7 +8,7 @@ $pass = $_POST['pass'] ?? '';
 
 try {
     require_once __DIR__ . '/database.php';
-    $link = requireDbConnection();
+    $link ??= requireDbConnection();
 
     // Pobranie użytkownika po loginie
     $stmt = mysqli_prepare(
@@ -27,6 +27,7 @@ try {
 
         // Logowanie poprawne - utworzenie sesji
         session_regenerate_id(true);
+        unset($_SESSION['mycloud_csrf'], $_SESSION['mycloud_flash']);
 
         $_SESSION['loggedin'] = true;
         $_SESSION['username'] = $db_username;

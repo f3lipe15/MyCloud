@@ -1,13 +1,11 @@
+
 <?php
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-if (($_SESSION['loggedin'] ?? false) !== true
-    || !is_string($_SESSION['username'] ?? null)
-    || $_SESSION['username'] === '') {
+if (empty($_SESSION['loggedin'])) {
     header('Location: index3.php');
-    exit;
+    exit();
 }
-
-header('Cache-Control: private, no-store');

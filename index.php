@@ -1,12 +1,14 @@
 <?php
-require_once __DIR__ . '/database.php';
 require_once __DIR__ . '/log_visit.php';
 
 // Rejestruj również wejścia gości, ale token aktualizacji wydawaj tylko po zalogowaniu.
 try {
-    $visitId = logVisit(dbConnection());
-} catch (mysqli_sql_exception $visitError) {
-    error_log('Blad polaczenia MySQL: ' . $visitError->getMessage());
+    require_once __DIR__ . '/database.php';
+    // Na WEBD database.php ustawia $link bezpośrednio, lokalnie udostępnia funkcję.
+    $link ??= dbConnection();
+    $visitId = logVisit($link);
+} catch (Throwable $visitError) {
+    error_log('Blad rejestracji wizyty: ' . $visitError->getMessage());
 }
 
 require_once __DIR__ . '/auth.php';
@@ -33,8 +35,11 @@ require_once __DIR__ . '/header.php';
 
     <div class="row g-3 mt-2">
         <?php
+        $sections = [
+            'index9.php' => 'Geolokalizacja',
+            'index10.php' => 'Goście portalu',
+        ];
         $icons = [
-            'index8.php' => 'M2 12h20M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20Zm0 0c-6 5-6 15 0 20 6-5 6-15 0-20Z',
             'index9.php' => 'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
             'index10.php' => 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m11-14a4 4 0 1 1-8 0 4 4 0 1 1 8 0Zm4-4a4 4 0 0 1 0 8m5 10v-2a4 4 0 0 0-3-4',
         ];

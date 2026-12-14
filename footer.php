@@ -1,11 +1,8 @@
-<footer class="page-footer mt-auto">
-    Technologie Multimedialne <span aria-hidden="true">·</span> Z5 – MyCloud
+
+<?php declare(strict_types=1); ?>
+
+<footer class="page-footer mt-auto bg-light border-primary">
+    <div class="container-fluid">
+        FD | Technologie Multimedialne | Bootstrap 5
+    </div>
 </footer>
-<script>
-    // Po powrocie z pamięci historii sprawdź sesję ponownie na serwerze.
-    window.addEventListener('pageshow', event => {
-        if (event.persisted) window.location.reload();
-    });
-</script>
-</body>
-</html>

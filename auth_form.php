@@ -22,6 +22,14 @@ require __DIR__ . '/head.php';
             <div class="alert alert-danger" role="alert">
                 Użytkownik o podanym loginie już istnieje. Wybierz inny login.
             </div>
+        <?php elseif ($registering && ($_GET['error'] ?? '') === 'login'): ?>
+            <div class="alert alert-danger" role="alert">
+                Ten login nie może być nazwą katalogu. Użyj liter, cyfr, łącznika lub podkreślenia.
+            </div>
+        <?php elseif ($registering && ($_GET['error'] ?? '') === 'registration'): ?>
+            <div class="alert alert-danger" role="alert">
+                Nie udało się utworzyć konta i prywatnego katalogu. Skontaktuj się z administratorem.
+            </div>
         <?php elseif (!$registering && isset($_GET['error'])): ?>
             <div class="alert alert-danger" role="alert">Nieprawidłowy login lub hasło.</div>
         <?php elseif (!$registering && isset($_GET['registered'])): ?>

@@ -7,7 +7,7 @@ $username = $_SESSION['username'];
 $avatar = 'avatars/default.svg';
 try {
     require_once __DIR__ . '/database.php';
-    $link = dbConnection();
+    $link ??= dbConnection();
     $stmt = mysqli_prepare($link, 'SELECT avatar FROM users WHERE username = ?');
     mysqli_stmt_bind_param($stmt, 's', $username);
     mysqli_stmt_execute($stmt);
@@ -23,23 +23,11 @@ try {
 }
 
 $currentPage = basename($_SERVER['SCRIPT_NAME']);
-$serverTools = [
-    'index1.php' => 'Netstat',
-    'index2.php' => 'Konfiguracja PHP',
-    'index5.php' => 'Whoami – użytkownik serwera',
-    'index6.php' => 'TOP – procesy serwera',
-    'index7.php' => 'Lista plików',
-];
-$sections = [
-    'index8.php' => 'DNS',
-    'index9.php' => 'Geolokalizacja',
-    'index10.php' => 'Goście portalu',
-];
 
 require __DIR__ . '/head.php';
 ?>
-<body class="app-page">
-<header class="site-header sticky-top">
+<body class="app-page mt-0 pt-0">
+<header class="site-header sticky-top mt-0">
     <nav class="navbar navbar-expand-lg" data-bs-theme="dark" aria-label="Nawigacja główna">
         <div class="container-xxl">
             <a class="navbar-brand cloud-brand" href="index.php">
@@ -52,26 +40,17 @@ require __DIR__ . '/head.php';
             </button>
             <div class="collapse navbar-collapse" id="main_nav">
                 <ul class="navbar-nav">
-                    <li class="nav-item dropdown">
-                        <button class="nav-link dropdown-toggle<?= isset($serverTools[$currentPage]) ? ' active' : '' ?>"
-                                type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            Narzędzia serwera
-                        </button>
-                        <ul class="dropdown-menu">
-                            <?php foreach ($serverTools as $path => $label): ?>
-                                <li>
-                                    <a class="dropdown-item" href="<?= $path ?>"
-                                       <?= $currentPage === $path ? 'aria-current="page"' : '' ?>><?= $label ?></a>
-                                </li>
-                            <?php endforeach; ?>
-                        </ul>
+                    <li class="nav-item">
+                        <a class="nav-link d-flex align-items-center gap-2" href="mycloud.php"
+                           <?= in_array($currentPage, ['mycloud.php', 'select.php'], true) ? 'aria-current="page"' : '' ?>>
+                            <img src="media/cloud.svg" width="22" height="18" alt="">
+                            MyCloud
+                        </a>
                     </li>
-                    <?php foreach ($sections as $path => $label): ?>
-                        <li class="nav-item">
-                            <a class="nav-link" href="<?= $path ?>"
-                               <?= $currentPage === $path ? 'aria-current="page"' : '' ?>><?= $label ?></a>
-                        </li>
-                    <?php endforeach; ?>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index10.php"
+                           <?= $currentPage === 'index10.php' ? 'aria-current="page"' : '' ?>>Goście portalu</a>
+                    </li>
                 </ul>
                 <div class="account-menu ms-lg-auto">
                     <a class="account-link" href="index4.php" title="Panel użytkownika">

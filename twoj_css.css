@@ -185,27 +185,9 @@ body {
     padding-block: .6rem;
 }
 
-.navbar .nav-link:is(:hover, :focus-visible, .active, [aria-current]),
-.navbar .dropdown-item[aria-current] {
+.navbar .nav-link:is(:hover, :focus-visible, [aria-current]) {
     background-color: #ffffff14;
     color: #fff;
-}
-
-.navbar .dropdown-menu {
-    --bs-dropdown-bg: #362057;
-    --bs-dropdown-color: #eee7fb;
-    --bs-dropdown-link-color: #eee7fb;
-    --bs-dropdown-border-color: var(--line);
-    --bs-dropdown-link-hover-bg: #513179;
-    --bs-dropdown-link-active-bg: var(--accent);
-    padding: .4rem;
-    box-shadow: 0 .5rem 1.8rem #11062040;
-}
-
-.navbar .dropdown-item {
-    white-space: normal;
-    border-radius: .4rem;
-    padding: .55rem .8rem;
 }
 
 .account-menu, .account-link, .account-menu .btn {
@@ -290,16 +272,47 @@ body {
 .shortcut span { font-size: 1.4rem; }
 .shortcut:hover, .shortcut:focus-visible { background: #42236c; border-color: var(--lavender); }
 
+/* Prywatny dysk MyCloud */
+.cloud-files {
+    --bs-table-color: #241735;
+    --bs-table-border-color: #e7e1ef;
+}
+
+.cloud-files > :is(thead, tbody) > tr > * { padding: 1rem 1.25rem; }
+.cloud-files thead { --bs-table-bg: var(--plum); --bs-table-color: white; }
+.cloud-files tbody th { overflow-wrap: anywhere; font-weight: 600; }
+.cloud-files tr > :where(:not(:first-child)) { width: 1%; white-space: nowrap; }
+.cloud-files tbody tr:last-child > * { border-bottom: 0; }
+
+@media (max-width: 575.98px) {
+    .cloud-files, .cloud-files tbody { display: block; }
+    .cloud-files thead {
+        display: block;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    .cloud-files tbody tr {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: .35rem 1rem;
+        padding: 1rem;
+    }
+    .cloud-files tbody tr + tr { border-top: 1px solid var(--bs-table-border-color); }
+    .cloud-files tbody tr > * { width: auto; padding: 0; border: 0; }
+    .cloud-files tbody th { flex-basis: 100%; }
+    .cloud-files tbody td { color: #685f76; font-size: .9rem; }
+}
+
 .page-footer {
     text-align: center;
     font-size: .9rem;
     color: var(--muted);
     padding: 1.3rem .75rem;
     border-top: 1px solid #ffffff18;
-}
-
-@media (min-width: 992px) {
-    .navbar .dropdown-menu { width: 17rem; }
 }
 
 @media (max-width: 991.98px) {

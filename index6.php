@@ -1,3 +1,4 @@
+
 <?php
 require_once __DIR__ . '/auth.php';
 
@@ -38,10 +39,34 @@ function safe($value): string
         'UTF-8'
     );
 }
-
-$pageTitle = 'TOP';
-require_once __DIR__ . '/header.php';
 ?>
+
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TOP - Laboratorium 3</title>
+
+    <!-- Bootstrap 5 -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Wspólny arkusz stylów -->
+    <link rel="stylesheet" href="twoj_css.css?v=2">
+
+</head>
+
+<body class="pt-5"
+      style="background-color: #2d1946; min-height: 100vh;">
+
+<!-- Wspólny navbar Bootstrap -->
+<?php require_once __DIR__ . '/header.php'; ?>
+
 <main class="container py-5">
 
     <!-- Nagłówek strony -->
@@ -51,7 +76,7 @@ require_once __DIR__ . '/header.php';
             TOP - monitorowanie procesów
         </h1>
 
-        <p class="page-subtitle">
+        <p class="text-white-50">
             Informacje o procesach i obciążeniu
             serwera hostingowego.
         </p>
@@ -62,11 +87,12 @@ require_once __DIR__ . '/header.php';
     <div class="card border-0 shadow rounded-4 overflow-hidden">
 
         <!-- Nagłówek karty -->
-        <div class="card-header text-white p-3">
+        <div class="card-header text-white p-3"
+             style="background-color: #241735;">
 
-            <h2 class="h5 mb-0">
+            <h5 class="mb-0">
                 Wynik polecenia TOP
-            </h2>
+            </h5>
 
         </div>
 
@@ -113,4 +139,9 @@ require_once __DIR__ . '/header.php';
     </div>
 
 </main>
-<?php require __DIR__ . '/footer.php'; ?>
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

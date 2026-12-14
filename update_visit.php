@@ -77,7 +77,7 @@ $language = textValue(
 
 try {
     require_once __DIR__ . '/database.php';
-    $link = dbConnection();
+    $link ??= dbConnection();
 
     $stmt = mysqli_prepare(
         $link,

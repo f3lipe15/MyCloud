@@ -1,38 +1,37 @@
-# Ustawienia edytorów
+# Konfiguracja PhpStorm
 .idea/
-.vscode/
+*.iml
 
 # Dane dostępowe
 database.php
-database.php.*
 .env
 .env.*
 config.local.php
-.htpasswd
+config.private.php
+auth.json
 
-# Pliki systemowe
+# Pliki systemowe Windows i macOS
 .ftpquota
 .DS_Store
+.AppleDouble
 Thumbs.db
 Desktop.ini
 
-# Prywatne dane użytkowników i sesje
-**/avatars/*
-!/avatars/default.svg
-uploads/
+# Awatary użytkowników
+avatars/*
+!avatars/default.svg
+
+# Prywatne dane użytkowników
 storage/
 mycloud_storage/
+uploads/
 sessions/
-sess_*
+logs/
 
-# Logi i kopie zapasowe
-*.log
-error_log
+# Kopie bazy danych
 *.sql
-*.sql.*
 *.bak
-*.swp
-*~
+*.log
 
 # Pliki testowe
 test_connection.php
